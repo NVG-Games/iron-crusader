@@ -26,6 +26,8 @@
   --font-brand: 'Pirata One', 'Forum', 'Times New Roman', serif;
   --font-display: 'Forum', 'Alegreya Variable', 'Times New Roman', serif;
   --font-body: 'Alegreya Variable', 'Alegreya', Georgia, serif;
+  /* Cogitator read-outs: labels, dates, coordinates. */
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
 
   --wrap: 1200px;
   --gutter: clamp(18px, 4vw, 36px);
@@ -195,15 +197,41 @@ h4 {
   border-block: 1.5px solid var(--ink);
 }
 
+/*
+ * Machined edge for iron bands: cog teeth cut into the top (and bottom) of the
+ * plate, with a row of rivets just inside.
+ */
+.cogged::before,
+.cogged-both::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 34px;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, var(--paper) 0 18px, transparent 18px 36px) top / 100% 9px no-repeat,
+    radial-gradient(circle, rgba(236, 227, 207, 0.34) 0 1.6px, rgba(0, 0, 0, 0.5) 1.9px 2.8px, transparent 3.2px) 9px 19px /
+      72px 8px repeat-x;
+}
+.cogged::before {
+  top: 0;
+}
+.cogged-both::after {
+  bottom: 0;
+  rotate: 180deg;
+}
+
 /* ---------- Small parts ---------- */
 
 .kicker {
   display: flex;
   align-items: center;
   gap: 12px;
-  font-family: var(--font-display);
-  font-size: 0.86rem;
-  letter-spacing: 0.24em;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--rubric);
   font-variant-numeric: lining-nums;
@@ -404,10 +432,18 @@ a:hover > .link-arrow {
 .notice {
   background: var(--ink);
   color: var(--bone-2);
-  font-size: 0.86rem;
-  font-style: italic;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
   text-align: center;
-  padding: 6px var(--gutter);
+  padding: 7px var(--gutter);
+}
+/* Framed like a transmission. */
+.notice::before,
+.notice::after {
+  content: '+++';
+  margin-inline: 12px;
+  color: var(--brass);
 }
 
 /* ---------- Header ---------- */
@@ -498,13 +534,14 @@ a:hover > .link-arrow {
 .langs {
   display: flex;
   gap: 2px;
-  font-family: var(--font-display);
+  font-family: var(--font-mono);
   font-variant-numeric: lining-nums;
 }
 .langs a {
   padding: 4px 7px;
-  font-size: 0.8rem;
-  letter-spacing: 0.12em;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
   color: var(--ink-3);
 }
 .langs a:hover {
@@ -701,9 +738,10 @@ a:hover > .link-arrow {
   rotate: -14deg;
 }
 .label {
-  font-family: var(--font-display);
-  font-size: 0.76rem;
-  letter-spacing: 0.24em;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--ink-3);
   font-variant-numeric: lining-nums;
@@ -737,8 +775,10 @@ a:hover > .link-arrow {
   margin-top: 8px;
   padding-top: 6px;
   border-top: 1.5px solid var(--rubric);
-  font-size: 0.86rem;
-  letter-spacing: 0.26em;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
   color: var(--rubric);
 }
 
@@ -826,9 +866,11 @@ a:hover > .link-arrow {
   border-color: var(--brass);
 }
 .info-note {
-  margin-top: 6px;
-  font-size: 0.98rem;
-  font-style: italic;
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 .status-dot {
   display: inline-block;
@@ -1045,7 +1087,9 @@ a:hover > .link-arrow {
   margin-top: 14px;
   padding-top: 13px;
   border-top: 0.5px dashed var(--ink-3);
-  font-size: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
   color: var(--ink-2);
   font-variant-numeric: lining-nums;
 }
@@ -1107,8 +1151,10 @@ a:hover > .link-arrow {
   align-items: center;
   gap: 12px;
   margin-bottom: 18px;
-  font-size: 0.9rem;
-  letter-spacing: 0.24em;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
   color: var(--rubric);
 }
 .sub-title::before {
@@ -1884,6 +1930,18 @@ textarea.field-input {
   padding-block: 70px 34px;
   font-size: 1.04rem;
 }
+/* The skyline above ends in solid ink; let the footer start just as black. */
+.site-footer::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 130px;
+  background: linear-gradient(#040404, rgba(4, 4, 4, 0));
+  pointer-events: none;
+}
+.site-footer .wrap {
+  position: relative;
+}
 .footer-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.7fr) minmax(0, 1fr);
@@ -1927,7 +1985,10 @@ textarea.field-input {
   margin-top: 56px;
   padding-top: 24px;
   border-top: 0.5px solid var(--hair-light);
-  font-size: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.7;
+  letter-spacing: 0.03em;
   color: #7d7564;
 }
 .footer-bottom p {

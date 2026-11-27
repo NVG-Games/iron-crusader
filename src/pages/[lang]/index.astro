@@ -45,6 +45,17 @@ const ticks = Array.from({ length: 72 }, (_, i) => {
       <path d="M0 400H800M400 0V800M131 131 669 669M669 131 131 669" stroke-width="0.6"></path>
       <path d="M612 112h46v46M188 688h-46v-46" stroke-width="1.4"></path>
       <rect x="540" y="540" width="120" height="120" stroke-width="0.6"></rect>
+      <path d="M250 96h-34v34M550 96h34v34M250 704h-34v-34M550 704h34v-34" stroke-width="1.6"></path>
+      <path d="M394 188h12M400 182v12M394 612h12M400 606v12M182 400h12M606 400h12" stroke-width="1.2"></path>
+      <g fill="currentColor" stroke="none" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="2">
+        <text x="224" y="86">AUSPEX // FIG. I</text>
+        <text x="548" y="532">SEC-07</text>
+        <text x="548" y="678">RNG 111.0</text>
+        <text x="428" y="394">+00.0</text>
+        <text x="96" y="394">270</text>
+        <text x="406" y="48">000</text>
+        <text x="454" y="722">+++ SIGNUM CONFIRMATUM +++</text>
+      </g>
     </svg>
 
     <div class="wrap hero-grid">
@@ -116,7 +127,7 @@ const ticks = Array.from({ length: 72 }, (_, i) => {
     )
   }
 
-  <section class="info-band iron" aria-label={t.footer.contacts}>
+  <section class="info-band iron cogged" aria-label={t.footer.contacts}>
     <ul class="wrap">
       <li>
         <div class="label">{t.info.address}</div>
