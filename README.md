@@ -55,16 +55,15 @@ npm run dev
 
 ## Формы (Supabase)
 
-1. Создайте проект на https://supabase.com.
-2. В SQL Editor выполните `supabase/migrations/20261127000000_init.sql`.
-3. В настройках репозитория (Settings → Secrets and variables → Actions → Variables) добавьте переменные `PUBLIC_SUPABASE_URL` и `PUBLIC_SUPABASE_ANON_KEY` из раздела Project settings → API.
-4. Запустите деплой заново (Actions → Deploy → Run workflow).
-
-Для локальной работы скопируйте `.env.example` в `.env` и впишите те же значения.
+Формы подключены к проекту `iron-crusader` в организации Supabase «Iron Crusader». Таблицы созданы скриптом `supabase/migrations/20261127000000_init.sql`.
 
 Заявки, подписчики и записи на события видны в Supabase в разделе Table editor: таблицы `requests`, `subscribers`, `event_signups`. Посетители сайта могут только добавлять строки и ничего не могут прочитать.
 
-Пока переменные не заданы, формы показывают сообщение «Форма ещё подключается».
+Адрес проекта и публичный ключ заданы переменными репозитория `PUBLIC_SUPABASE_URL` и `PUBLIC_SUPABASE_ANON_KEY` (Settings → Secrets and variables → Actions → Variables). Ключ публичный по замыслу: он попадает в код страниц, а доступ ограничен правилами в базе.
+
+Для локальной работы скопируйте `.env.example` в `.env` и впишите те же значения. Без них формы показывают сообщение «Форма ещё подключается».
+
+Чтобы перенести формы в другой проект Supabase: выполните скрипт миграции в его SQL Editor, замените обе переменные и запустите деплой заново (Actions → Deploy → Run workflow).
 
 ## Свой домен
 
