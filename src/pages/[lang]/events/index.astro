@@ -1,9 +1,11 @@
 ---
 import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
 import EventCard from '@/components/EventCard.astro';
 import Subscribe from '@/components/Subscribe.astro';
 import { locales, useT, type Lang } from '@/i18n/ui';
 import { pastEvents, upcomingEvents } from '@/lib/content';
+import { art } from '@/lib/art';
 
 export function getStaticPaths() {
   return locales.map((lang) => ({ params: { lang } }));
@@ -16,20 +18,14 @@ const past = pastEvents().slice(0, 12);
 ---
 
 <Base lang={lang} path="events/" title={t.events.title} description={t.events.lead}>
-  <header class="page-head">
-    <div class="wrap">
-      <span class="kicker">{t.nav.events}</span>
-      <h1>{t.events.title}</h1>
-      <p class="section-lead">{t.events.lead}</p>
-    </div>
-  </header>
+  <PageHead kicker={t.nav.events} title={t.events.title} lead={t.events.lead} picture={art.herald} />
 
   <section class="section">
     <div class="wrap">
       <h2 class="sub-title">{t.events.upcoming}</h2>
       {
         upcoming.length > 0 ? (
-          <div class="event-rows">
+          <div class="ledger">
             {upcoming.map((event) => (
               <EventCard event={event} lang={lang} variant="row" />
             ))}
@@ -43,7 +39,7 @@ const past = pastEvents().slice(0, 12);
         past.length > 0 && (
           <>
             <h2 class="sub-title">{t.events.past}</h2>
-            <div class="event-rows">
+            <div class="ledger">
               {past.map((event) => (
                 <EventCard event={event} lang={lang} variant="row" past />
               ))}

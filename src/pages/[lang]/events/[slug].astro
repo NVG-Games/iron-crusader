@@ -1,10 +1,13 @@
 ---
 import { ArrowLeft } from '@lucide/astro';
 import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import Seal from '@/components/Seal.astro';
 import { locales, useT, type Lang } from '@/i18n/ui';
 import { localePath, withBase } from '@/lib/paths';
 import { events, paragraphs, site, type ClubEvent } from '@/lib/content';
 import { isUpcoming, longDate, timeOf } from '@/lib/dates';
+import { eventArt } from '@/lib/art';
 
 export function getStaticPaths() {
   return locales.flatMap((lang) => events.map((event) => ({ params: { lang, slug: event.slug }, props: { event } })));
@@ -20,22 +23,16 @@ const copy = event[lang];
 const upcoming = isUpcoming(event.date);
 const time = timeOf(event.date);
 const canSignUp = event.signup && upcoming;
+const typeLabel = t.events.types[event.type] ?? t.events.types.other;
 ---
 
 <Base lang={lang} path={`events/${event.slug}/`} title={copy.title} description={copy.summary} image={event.image}>
-  <header class="page-head">
-    <div class="wrap">
-      <a class="crumb" href={localePath(lang, 'events/')}>
-        <ArrowLeft />
-        {t.events.back}
-      </a>
-      <div>
-        <span class={`tag tag-${event.type}`}>{t.events.types[event.type] ?? t.events.types.other}</span>
-      </div>
-      <h1>{copy.title}</h1>
-      <p class="section-lead">{copy.summary}</p>
-    </div>
-  </header>
+  <PageHead kicker={typeLabel} title={copy.title} lead={copy.summary} picture={event.image ? undefined : eventArt(event.type)}>
+    <a slot="before" class="crumb" href={localePath(lang, 'events/')}>
+      <ArrowLeft />
+      {t.events.back}
+    </a>
+  </PageHead>
 
   <section class="section">
     <div class="wrap split">
@@ -53,23 +50,24 @@ const canSignUp = event.signup && upcoming;
       </div>
 
       <aside class="stack">
-        <div class="panel panel-accent">
+        <div class="sheet">
+          <Seal />
           <dl class="facts">
             <div>
-              <dt>{t.events.when}</dt>
+              <dt class="label">{t.events.when}</dt>
               <dd>
                 {longDate(lang, event.date)}
                 {time && `, ${time}`}
               </dd>
             </div>
             <div>
-              <dt>{t.events.where}</dt>
+              <dt class="label">{t.events.where}</dt>
               <dd>{site.address[lang]}</dd>
             </div>
             {
               event.seats > 0 && (
                 <div>
-                  <dt>{t.events.seats_left}</dt>
+                  <dt class="label">{t.events.seats_left}</dt>
                   <dd
                     data-seats-slug={canSignUp ? event.slug : undefined}
                     data-seats-total={event.seats}
@@ -87,7 +85,7 @@ const canSignUp = event.signup && upcoming;
 
         {
           canSignUp && (
-            <div class="panel">
+            <div class="sheet">
               <h2>{t.signup.title}</h2>
               <form
                 class="form"

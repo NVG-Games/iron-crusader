@@ -1,18 +1,19 @@
 ---
-import { MapPin, Clock, Heart, ArrowRight } from '@lucide/astro';
+import { ArrowRight } from '@lucide/astro';
 import { useT, type Lang } from '@/i18n/ui';
 import { site } from '@/lib/content';
 
 interface Props {
   lang: Lang;
-  /** Heading level for the block title; omit to render no title (page already has one). */
+  /** Show the block's own title; off on the page that already has one. */
   heading?: boolean;
 }
 const { lang, heading = true } = Astro.props;
 const t = useT(lang);
-const query = encodeURIComponent(site.map_query);
+const query = encodeURIComponent(site.map_query ?? '');
 const mapEmbed = `https://www.google.com/maps?q=${query}&z=16&output=embed`;
 const mapLink = `https://www.google.com/maps/search/?api=1&query=${query}`;
+const directions = site.directions?.[lang];
 ---
 
 <div class="visit">
@@ -20,38 +21,29 @@ const mapLink = `https://www.google.com/maps/search/?api=1&query=${query}`;
     {
       heading && (
         <>
-          <span class="kicker">{t.info.address}</span>
-          <h2 style="margin-top:16px;font-size:clamp(2.1rem,4.6vw,3.5rem)">{t.visit.title}</h2>
+          <p class="kicker">{t.info.address}</p>
+          <h2>{t.visit.title}</h2>
         </>
       )
     }
-    <dl class="visit-list">
+    <dl class="ledger-list">
       <div>
-        <MapPin />
-        <div>
-          <dt class="info-label">{t.info.address}</dt>
-          <dd class="info-value">{site.address[lang]}</dd>
-        </div>
+        <dt class="label">{t.info.address}</dt>
+        <dd>{site.address[lang]}</dd>
       </div>
       <div>
-        <Clock />
-        <div>
-          <dt class="info-label">{t.info.hours}</dt>
-          <dd class="info-value">{t.info.daily}, {site.hours.open}–{site.hours.close}</dd>
-        </div>
+        <dt class="label">{t.info.hours}</dt>
+        <dd>{t.info.daily}, {site.hours?.open}–{site.hours?.close}</dd>
       </div>
       <div>
-        <Heart />
-        <div>
-          <dt class="info-label">{t.info.entry}</dt>
-          <dd class="info-value">{t.info.free}</dd>
-        </div>
+        <dt class="label">{t.info.entry}</dt>
+        <dd>{t.info.free}</dd>
       </div>
     </dl>
     {
-      site.directions[lang] && (
-        <p class="section-lead">
-          <strong style="color:var(--bone)">{t.visit.first_time}.</strong> {site.directions[lang]}
+      directions && (
+        <p class="visit-note">
+          <strong>{t.visit.first_time}.</strong> {directions}
         </p>
       )
     }
@@ -62,7 +54,7 @@ const mapLink = `https://www.google.com/maps/search/?api=1&query=${query}`;
       </a>
     </div>
   </div>
-  <div class="map">
+  <div class="frame">
     <iframe src={mapEmbed} title={site.address[lang]} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
   </div>
 </div>

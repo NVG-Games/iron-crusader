@@ -1,10 +1,18 @@
 ---
-import { logoMarkup } from '@/lib/logo';
+import { crestMarkup, markMarkup } from '@/lib/logo';
 
 interface Props {
   class?: string;
+  /** "mark" is the shield alone; "crest" adds the wings. */
+  variant?: 'mark' | 'crest';
 }
-const { class: className } = Astro.props;
+const { class: className, variant = 'mark' } = Astro.props;
 ---
 
-<svg class={className} viewBox="0 0 64 64" aria-hidden="true" focusable="false" set:html={logoMarkup()} />
+{
+  variant === 'crest' ? (
+    <svg class={className} viewBox="0 0 164 64" aria-hidden="true" focusable="false" set:html={crestMarkup()} />
+  ) : (
+    <svg class={className} viewBox="0 0 64 64" aria-hidden="true" focusable="false" set:html={markMarkup()} />
+  )
+}

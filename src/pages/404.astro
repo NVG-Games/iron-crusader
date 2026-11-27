@@ -1,5 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
+import Logo from '@/components/Logo.astro';
 import { defaultLang, locales, useT } from '@/i18n/ui';
 import { localePath } from '@/lib/paths';
 
@@ -8,17 +9,20 @@ const lang = defaultLang;
 ---
 
 <Base lang={lang} title={useT(lang).notfound.title}>
-  <header class="page-head" style="min-height:60vh;display:flex;align-items:center">
-    <div class="wrap">
-      <span class="kicker">404</span>
+  <section class="section">
+    <div class="wrap" style="max-width:820px">
+      <Logo variant="crest" class="hero-crest" />
+      <p class="kicker" style="margin-top:-90px">404</p>
       {
         locales.map((code) => {
           const t = useT(code);
           return (
-            <div style="margin-top:28px">
-              <h1 style="font-size:clamp(1.8rem,4vw,3rem)">{t.notfound.title}</h1>
-              <p class="section-lead">{t.notfound.text}</p>
-              <p style="margin-top:14px">
+            <div style="margin-top:30px;padding-top:26px;border-top:1.5px solid var(--ink)">
+              <h1 style="font-size:clamp(1.8rem,4vw,2.8rem)">{t.notfound.title}</h1>
+              <p class="lead" style="margin-top:10px">
+                {t.notfound.text}
+              </p>
+              <p style="margin-top:16px">
                 <a class="link-arrow" href={localePath(code)}>
                   {t.notfound.home}
                 </a>
@@ -28,5 +32,5 @@ const lang = defaultLang;
         })
       }
     </div>
-  </header>
+  </section>
 </Base>

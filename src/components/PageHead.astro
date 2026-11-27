@@ -1,0 +1,32 @@
+---
+import { withBase } from '@/lib/paths';
+
+interface Props {
+  kicker: string;
+  title: string;
+  lead?: string;
+  /** Ink illustration shown beside the title. */
+  picture?: string;
+}
+const { kicker, title, lead, picture } = Astro.props;
+// Event names run long; section names are one or two words.
+const long = title.length > 22;
+---
+
+<header class="page-head">
+  <div class="wrap page-head-grid">
+    <div>
+      <slot name="before" />
+      <p class="kicker">{kicker}</p>
+      <h1 class:list={{ 'is-long': long }}>{title}</h1>
+      {lead && <p class="lead">{lead}</p>}
+    </div>
+    {
+      picture && (
+        <div class="page-art" aria-hidden="true">
+          <img class="art" src={withBase(picture)} alt="" />
+        </div>
+      )
+    }
+  </div>
+</header>

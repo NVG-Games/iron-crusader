@@ -3,71 +3,38 @@ import { ArrowRight, Clock, Users } from '@lucide/astro';
 import { useT, type Lang } from '@/i18n/ui';
 import { localePath, withBase } from '@/lib/paths';
 import { dayNumber, monthShort, timeOf, weekday } from '@/lib/dates';
+import { eventArt } from '@/lib/art';
 import type { ClubEvent } from '@/lib/content';
 
 interface Props {
   event: ClubEvent;
   lang: Lang;
-  /** "card" for grids, "row" for the full list. */
-  variant?: 'card' | 'row';
+  /** "bill" is the illustrated card; "row" is a line of the full ledger. */
+  variant?: 'bill' | 'row';
   past?: boolean;
 }
-const { event, lang, variant = 'card', past = false } = Astro.props;
+const { event, lang, variant = 'bill', past = false } = Astro.props;
 const t = useT(lang);
 const copy = event[lang];
 const href = localePath(lang, `events/${event.slug}/`);
 const typeLabel = t.events.types[event.type] ?? t.events.types.other;
 const time = timeOf(event.date);
+const picture = withBase(event.image || eventArt(event.type));
+const showSeats = event.seats > 0 && !past;
 ---
 
 {
-  variant === 'card' ? (
-    <article class:list={['event-card', { 'has-image': event.image }]}>
-      {event.image && (
-        <div class="event-thumb">
-          <img src={withBase(event.image)} alt="" loading="lazy" />
-        </div>
-      )}
-      <div class="event-top">
+  variant === 'bill' ? (
+    <article class="bill">
+      <span class={`pennant pennant-${event.type}`}>{typeLabel}</span>
+      <div class="bill-art">
+        <img class="art" src={picture} alt="" loading="lazy" />
+      </div>
+      <div class="bill-body">
         <div class="date-block">
           <b>{dayNumber(event.date)}</b>
           <span>{monthShort(lang, event.date)}</span>
         </div>
-        <span class={`tag tag-${event.type}`}>{typeLabel}</span>
-      </div>
-      <h3>
-        <a href={href}>{copy.title}</a>
-      </h3>
-      <p>{copy.summary}</p>
-      <div class="event-meta">
-        <span>
-          <Clock />
-          {weekday(lang, event.date)}
-          {time && `, ${time}`}
-        </span>
-        {event.seats > 0 && (
-          <span>
-            <Users />
-            <span
-              data-seats-slug={event.signup ? event.slug : undefined}
-              data-seats-total={event.seats}
-              data-seats-label={t.events.seats_left}
-              data-seats-of={t.events.of}
-            >
-              {event.seats} {t.events.seats}
-            </span>
-          </span>
-        )}
-      </div>
-    </article>
-  ) : (
-    <article class:list={['event-row', { 'is-past': past }]}>
-      <div class="date-block">
-        <b>{dayNumber(event.date)}</b>
-        <span>{monthShort(lang, event.date)}</span>
-      </div>
-      <div>
-        <span class={`tag tag-${event.type}`}>{typeLabel}</span>
         <h3>
           <a href={href}>{copy.title}</a>
         </h3>
@@ -78,7 +45,41 @@ const time = timeOf(event.date);
             {weekday(lang, event.date)}
             {time && `, ${time}`}
           </span>
-          {event.seats > 0 && !past && (
+          {showSeats && (
+            <span>
+              <Users />
+              <span
+                data-seats-slug={event.signup ? event.slug : undefined}
+                data-seats-total={event.seats}
+                data-seats-label={t.events.seats_left}
+                data-seats-of={t.events.of}
+              >
+                {event.seats} {t.events.seats}
+              </span>
+            </span>
+          )}
+        </div>
+      </div>
+    </article>
+  ) : (
+    <article class:list={['ledger-row', { 'is-past': past }]}>
+      <div class="date-block">
+        <b>{dayNumber(event.date)}</b>
+        <span>{monthShort(lang, event.date)}</span>
+      </div>
+      <div>
+        <span class={`pennant pennant-${event.type}`}>{typeLabel}</span>
+        <h3>
+          <a href={href}>{copy.title}</a>
+        </h3>
+        <p>{copy.summary}</p>
+        <div class="event-meta">
+          <span>
+            <Clock />
+            {weekday(lang, event.date)}
+            {time && `, ${time}`}
+          </span>
+          {showSeats && (
             <span>
               <Users />
               <span

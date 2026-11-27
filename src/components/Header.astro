@@ -1,5 +1,5 @@
 ---
-import { Menu, CalendarCheck } from '@lucide/astro';
+import { Menu } from '@lucide/astro';
 import Logo from './Logo.astro';
 import { locales, localeNames, useT, type Lang } from '@/i18n/ui';
 import { localePath, withBase } from '@/lib/paths';
@@ -62,10 +62,7 @@ const links = [
           ))
         }
       </div>
-      <a class="btn btn-primary btn-sm" href={site.booking_url} target="_blank" rel="noopener">
-        <CalendarCheck />
-        {t.book}
-      </a>
+      <a class="btn btn-sm" href={site.booking_url} target="_blank" rel="noopener">{t.book}</a>
     </div>
   </div>
 </header>

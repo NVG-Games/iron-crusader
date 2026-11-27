@@ -8,7 +8,8 @@ const { lang } = Astro.props;
 const t = useT(lang);
 ---
 
-<section class="band" aria-labelledby="subscribe-title">
+<!-- A crimson cloth banner across the page. -->
+<section class="banner" aria-labelledby="subscribe-title">
   <div class="wrap">
     <div>
       <h2 id="subscribe-title">{t.subscribe.title}</h2>
@@ -38,9 +39,9 @@ const t = useT(lang);
           autocomplete="email"
           placeholder={t.subscribe.email_ph}
         />
-        <button class="btn btn-primary" type="submit">{t.subscribe.submit}</button>
+        <button class="btn btn-bone" type="submit">{t.subscribe.submit}</button>
       </div>
-      <p class="form-status" data-status role="status" style="margin-top:12px"></p>
+      <p class="form-status" data-status role="status"></p>
     </form>
   </div>
 </section>

@@ -1,5 +1,6 @@
 ---
-import { ArrowRight, CalendarCheck } from '@lucide/astro';
+import { ArrowRight } from '@lucide/astro';
+import Logo from './Logo.astro';
 import { useT, type Lang } from '@/i18n/ui';
 import { localePath } from '@/lib/paths';
 import { site } from '@/lib/content';
@@ -11,23 +12,34 @@ const { lang } = Astro.props;
 const t = useT(lang);
 ---
 
-<ol class="steps">
-  {
-    t.steps.items.map((step) => (
-      <li class="step">
-        <h3>{step.title}</h3>
-        <p>{step.text}</p>
-      </li>
-    ))
-  }
-</ol>
-<div class="steps-cta">
-  <a class="btn btn-primary" href={localePath(lang, 'join/')}>
-    {t.join_cta}
-    <ArrowRight />
-  </a>
-  <a class="btn btn-ghost" href={site.booking_url} target="_blank" rel="noopener">
-    <CalendarCheck />
-    {t.book}
-  </a>
-</div>
+<!-- "How to join", as an iron band. Numerals come from a CSS counter. -->
+<section class="section iron" style="overflow:hidden">
+  <Logo variant="crest" class="iron-crest" />
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="kicker">{t.nav.join}</p>
+        <h2>{t.steps.title}</h2>
+        <p class="lead">{t.steps.lead}</p>
+      </div>
+    </div>
+    <ol class="steps">
+      {
+        t.steps.items.map((step) => (
+          <li class="step">
+            <i aria-hidden="true" />
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="steps-cta">
+      <a class="btn btn-bone" href={localePath(lang, 'join/')}>
+        {t.join_cta}
+        <ArrowRight />
+      </a>
+      <a class="btn btn-ghost" href={site.booking_url} target="_blank" rel="noopener">{t.book}</a>
+    </div>
+  </div>
+</section>

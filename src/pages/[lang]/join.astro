@@ -1,8 +1,11 @@
 ---
 import { ArrowRight } from '@lucide/astro';
 import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
+import Seal from '@/components/Seal.astro';
 import { locales, useT, type Lang } from '@/i18n/ui';
 import { club } from '@/lib/content';
+import { art } from '@/lib/art';
 
 export function getStaticPaths() {
   return locales.map((lang) => ({ params: { lang } }));
@@ -13,17 +16,11 @@ const t = useT(lang);
 ---
 
 <Base lang={lang} path="join/" title={t.join.title} description={t.join.lead}>
-  <header class="page-head">
-    <div class="wrap">
-      <span class="kicker">{t.nav.join}</span>
-      <h1>{t.join.title}</h1>
-      <p class="section-lead">{t.join.lead}</p>
-    </div>
-  </header>
+  <PageHead kicker={t.nav.join} title={t.join.title} lead={t.join.lead} picture={art.recruit} />
 
   <section class="section">
     <div class="wrap split">
-      <div class="panel panel-accent">
+      <div class="sheet">
         <form
           class="form"
           data-table="requests"
@@ -85,7 +82,7 @@ const t = useT(lang);
                 club.activities.map((item) => (
                   <label class="chip">
                     <input type="checkbox" name="interests[]" value={item.icon} />
-                    <span>{item[lang].title}</span>
+                    <span>{item[lang]?.title}</span>
                   </label>
                 ))
               }
@@ -108,7 +105,8 @@ const t = useT(lang);
         </form>
       </div>
 
-      <aside class="panel">
+      <aside class="sheet">
+        <Seal />
         <h2>{t.join.aside_title}</h2>
         <ol class="checklist">
           {t.join.aside.map((line) => <li>{line}</li>)}

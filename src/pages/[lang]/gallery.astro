@@ -1,8 +1,10 @@
 ---
 import Base from '@/layouts/Base.astro';
+import PageHead from '@/components/PageHead.astro';
 import { locales, localeNames, useT, type Lang } from '@/i18n/ui';
 import { withBase } from '@/lib/paths';
 import { albums } from '@/lib/content';
+import { art } from '@/lib/art';
 
 export function getStaticPaths() {
   return locales.map((lang) => ({ params: { lang } }));
@@ -19,13 +21,7 @@ const dateOf = (value: string) =>
 ---
 
 <Base lang={lang} path="gallery/" title={t.gallery.title} description={t.gallery.lead}>
-  <header class="page-head">
-    <div class="wrap">
-      <span class="kicker">{t.nav.gallery}</span>
-      <h1>{t.gallery.title}</h1>
-      <p class="section-lead">{t.gallery.lead}</p>
-    </div>
-  </header>
+  <PageHead kicker={t.nav.gallery} title={t.gallery.title} lead={t.gallery.lead} picture={art.wargames} />
 
   <section class="section">
     <div class="wrap">

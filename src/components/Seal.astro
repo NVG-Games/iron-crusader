@@ -1,0 +1,24 @@
+---
+import { markMarkup, sealOutline } from '@/lib/logo';
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<!-- Wax seal with the club mark pressed into it. -->
+<svg class:list={['seal', className]} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="seal-wax" cx="38%" cy="32%" r="78%">
+      <stop offset="0" stop-color="#b3364a"></stop>
+      <stop offset="0.55" stop-color="#7c1c2c"></stop>
+      <stop offset="1" stop-color="#4a0d18"></stop>
+    </radialGradient>
+  </defs>
+  <polygon points={sealOutline()} fill="url(#seal-wax)"></polygon>
+  <circle cx="50" cy="50" r="34.5" fill="none" stroke="#3d0a14" stroke-opacity="0.55" stroke-width="2.4"></circle>
+  <circle cx="49.3" cy="49.3" r="34.5" fill="none" stroke="#e39aa6" stroke-opacity="0.28" stroke-width="0.8"></circle>
+  <g transform="translate(29.6 27.6) scale(0.64)" color="#e39aa6" opacity="0.3" set:html={markMarkup()} />
+  <g transform="translate(30.4 28.4) scale(0.64)" color="#3d0a14" opacity="0.82" set:html={markMarkup()} />
+</svg>

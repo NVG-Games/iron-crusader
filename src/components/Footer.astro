@@ -1,18 +1,28 @@
 ---
 import Logo from './Logo.astro';
 import { useT, type Lang } from '@/i18n/ui';
-import { localePath } from '@/lib/paths';
+import { localePath, withBase } from '@/lib/paths';
 import { site } from '@/lib/content';
+import { art } from '@/lib/art';
 
 interface Props {
   lang: Lang;
+  /** Draw the ink skyline on the page above the footer. Off after a coloured band. */
+  skyline?: boolean;
 }
-const { lang } = Astro.props;
+const { lang, skyline = true } = Astro.props;
 const t = useT(lang);
 const year = new Date().getFullYear();
 ---
 
-<footer class="site-footer">
+{
+  skyline && (
+    <div class="skyline" aria-hidden="true">
+      <img class="art" src={withBase(art.skyline)} alt="" loading="lazy" width="1536" height="512" />
+    </div>
+  )
+}
+<footer class="site-footer iron">
   <div class="wrap">
     <div class="footer-grid">
       <div>
@@ -36,8 +46,10 @@ const year = new Date().getFullYear();
         <h2>{t.footer.contacts}</h2>
         <ul class="footer-contacts">
           <li>{site.address[lang]}</li>
-          <li>{t.info.daily}, {site.hours.open}–{site.hours.close}</li>
-          <li><a class="link-arrow" href={site.booking_url} target="_blank" rel="noopener">{t.book}</a></li>
+          <li>{t.info.daily}, {site.hours?.open}–{site.hours?.close}</li>
+          <li style="margin-top:10px">
+            <a class="link-arrow" href={site.booking_url} target="_blank" rel="noopener">{t.book}</a>
+          </li>
         </ul>
       </div>
     </div>
