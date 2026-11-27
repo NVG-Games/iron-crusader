@@ -5,20 +5,41 @@ interface Props {
   class?: string;
 }
 const { class: className } = Astro.props;
+
+// Lines of "script" on a strip of parchment, uneven like handwriting.
+const script = (x: number, from: number, to: number, width: number) =>
+  Array.from({ length: Math.floor((to - from) / 6.5) }, (_, i) => {
+    const w = width - ((i * 37) % 5);
+    return `M${x} ${(from + i * 6.5).toFixed(1)}h${w}`;
+  }).join('');
 ---
 
-<!-- Wax seal with the club mark pressed into it. -->
-<svg class:list={['seal', className]} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+<!-- Purity seal: red wax with the club mark, and two strips of parchment. -->
+<svg class:list={['seal', className]} viewBox="0 0 100 150" aria-hidden="true" focusable="false">
   <defs>
     <radialGradient id="seal-wax" cx="38%" cy="32%" r="78%">
-      <stop offset="0" stop-color="#b3364a"></stop>
-      <stop offset="0.55" stop-color="#7c1c2c"></stop>
-      <stop offset="1" stop-color="#4a0d18"></stop>
+      <stop offset="0" stop-color="#d8404b"></stop>
+      <stop offset="0.55" stop-color="#9a111c"></stop>
+      <stop offset="1" stop-color="#4f080f"></stop>
     </radialGradient>
+    <linearGradient id="seal-paper" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#b9a981"></stop>
+      <stop offset="0.25" stop-color="#e2d6b8"></stop>
+      <stop offset="0.8" stop-color="#d3c5a2"></stop>
+      <stop offset="1" stop-color="#a99870"></stop>
+    </linearGradient>
   </defs>
-  <polygon points={sealOutline()} fill="url(#seal-wax)"></polygon>
-  <circle cx="50" cy="50" r="34.5" fill="none" stroke="#3d0a14" stroke-opacity="0.55" stroke-width="2.4"></circle>
-  <circle cx="49.3" cy="49.3" r="34.5" fill="none" stroke="#e39aa6" stroke-opacity="0.28" stroke-width="0.8"></circle>
-  <g transform="translate(29.6 27.6) scale(0.64)" color="#e39aa6" opacity="0.3" set:html={markMarkup()} />
-  <g transform="translate(30.4 28.4) scale(0.64)" color="#3d0a14" opacity="0.82" set:html={markMarkup()} />
+  <g transform="rotate(8 45 50)">
+    <path d="M34 50h21v90l-5.2-6-5.3 8-5.3-8-5.2 6z" fill="url(#seal-paper)"></path>
+    <path d={script(38, 94, 130, 13)} stroke="#3b2f20" stroke-width="1.2" stroke-opacity="0.6" fill="none"></path>
+  </g>
+  <g transform="rotate(-10 60 50)">
+    <path d="M51 50h20v74l-5-6-5 8-5-8-5 6z" fill="url(#seal-paper)"></path>
+    <path d={script(55, 92, 114, 12)} stroke="#3b2f20" stroke-width="1.2" stroke-opacity="0.6" fill="none"></path>
+  </g>
+  <polygon points={sealOutline(42, 50)} fill="url(#seal-wax)"></polygon>
+  <circle cx="50" cy="50" r="31.5" fill="none" stroke="#3d0a14" stroke-opacity="0.55" stroke-width="2.2"></circle>
+  <circle cx="49.4" cy="49.4" r="31.5" fill="none" stroke="#f0a7ad" stroke-opacity="0.3" stroke-width="0.8"></circle>
+  <g transform="translate(31.2 30.2) scale(0.58)" color="#f0a7ad" opacity="0.3" set:html={markMarkup()} />
+  <g transform="translate(31.9 30.9) scale(0.58)" color="#3d0a14" opacity="0.85" set:html={markMarkup()} />
 </svg>

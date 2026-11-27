@@ -7,7 +7,7 @@ import { art } from '@/lib/art';
 
 interface Props {
   lang: Lang;
-  /** Draw the ink skyline on the page above the footer. Off after a coloured band. */
+  /** Show the battlefield band above the footer. */
   skyline?: boolean;
 }
 const { lang, skyline = true } = Astro.props;
@@ -18,11 +18,11 @@ const year = new Date().getFullYear();
 {
   skyline && (
     <div class="skyline" aria-hidden="true">
-      <img class="art" src={withBase(art.skyline)} alt="" loading="lazy" width="1536" height="512" />
+      <img class="art" src={withBase(art.skyline)} alt="" loading="lazy" width="1920" height="640" />
     </div>
   )
 }
-<footer class="site-footer iron">
+<footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
       <div>
@@ -54,7 +54,10 @@ const year = new Date().getFullYear();
       </div>
     </div>
     <div class="footer-bottom">
-      <p>{t.footer.disclaimer}</p>
+      <p>
+        {t.footer.disclaimer}{' '}
+        <a href={localePath(lang, 'credits/')}>{t.credits.link}</a>
+      </p>
       <p>© {year} {site.name}</p>
     </div>
   </div>

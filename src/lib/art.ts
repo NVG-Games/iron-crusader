@@ -1,18 +1,20 @@
 import type { EventType } from './content';
 
 /**
- * Built-in ink illustrations (public/media/art). They are drawn on white and
- * multiplied onto the parchment, so anything replacing them looks best as a
- * drawing or cut-out on a white background too.
+ * Built-in photographs (public/media/art): real miniatures, tables and
+ * events, all under free licences. Authors and sources are listed in
+ * src/content/credits.json and shown on the credits page; keep that file in
+ * step when a picture here is replaced.
  */
 export const art = {
-  knight: '/media/art/knight.webp',
+  hero: '/media/art/hero.webp',
   wargames: '/media/art/wargames.webp',
   painting: '/media/art/painting.webp',
   rpg: '/media/art/rpg.webp',
   recruit: '/media/art/recruit.webp',
   herald: '/media/art/herald.webp',
   gate: '/media/art/gate.webp',
+  squad: '/media/art/squad.webp',
   skyline: '/media/art/skyline.webp',
 } as const;
 

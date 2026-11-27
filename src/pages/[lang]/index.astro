@@ -25,7 +25,7 @@ const featured = nextEvent();
 const upcoming = upcomingEvents().slice(0, 3);
 const photos = albums.flatMap((album) => album.photos).slice(0, 5);
 
-// Survey marks behind the figure: rings, cross-hairs and a ticked outer scale.
+// Targeting marks over the picture: rings, cross-hairs and a ticked outer scale.
 const ticks = Array.from({ length: 72 }, (_, i) => {
   const a = (i * 5 * Math.PI) / 180;
   const inner = i % 6 === 0 ? 356 : 368;
@@ -36,21 +36,31 @@ const ticks = Array.from({ length: 72 }, (_, i) => {
 
 <Base lang={lang}>
   <section class="hero">
+    {
+      site.hero.image ? (
+        <div class="hero-bg">
+          <img class="art" src={withBase(site.hero.image)} alt="" fetchpriority="high" width="1600" height="1200" />
+        </div>
+      ) : (
+        <Logo variant="crest" class="hero-crest" />
+      )
+    }
     <svg class="hero-auspex" viewBox="0 0 800 800" fill="none" stroke="currentColor" aria-hidden="true">
       <circle cx="400" cy="400" r="380" stroke-width="1.2"></circle>
-      <circle cx="400" cy="400" r="300" stroke-width="0.8" stroke-dasharray="2 9"></circle>
+      <circle class="spin" cx="400" cy="400" r="300" stroke-width="0.8" stroke-dasharray="2 9"></circle>
       <circle cx="400" cy="400" r="212" stroke-width="0.8"></circle>
       <circle cx="400" cy="400" r="96" stroke-width="0.8" stroke-dasharray="14 6"></circle>
       <path d={ticks} stroke-width="1"></path>
       <path d="M0 400H800M400 0V800M131 131 669 669M669 131 131 669" stroke-width="0.6"></path>
       <path d="M612 112h46v46M188 688h-46v-46" stroke-width="1.4"></path>
       <rect x="540" y="540" width="120" height="120" stroke-width="0.6"></rect>
-      <path d="M250 96h-34v34M550 96h34v34M250 704h-34v-34M550 704h34v-34" stroke-width="1.6"></path>
+      <path class="lock" d="M250 96h-34v34M550 96h34v34M250 704h-34v-34M550 704h34v-34" stroke="currentColor" stroke-width="2.4"></path>
       <path d="M394 188h12M400 182v12M394 612h12M400 606v12M182 400h12M606 400h12" stroke-width="1.2"></path>
       <g fill="currentColor" stroke="none" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="2">
         <text x="224" y="86">AUSPEX // FIG. I</text>
         <text x="548" y="532">SEC-07</text>
         <text x="548" y="678">RNG 111.0</text>
+        <text x="96" y="418">47.01N 28.86E</text>
         <text x="428" y="394">+00.0</text>
         <text x="96" y="394">270</text>
         <text x="406" y="48">000</text>
@@ -58,13 +68,13 @@ const ticks = Array.from({ length: 72 }, (_, i) => {
       </g>
     </svg>
 
-    <div class="wrap hero-grid">
+    <div class="wrap">
       <div class="hero-copy">
         <p class="kicker">{hero?.kicker}</p>
         <h1 class="display">
           {titleWords.map((word) => <span>{word}</span>)}
         </h1>
-        <div class="rule rule-short"><i></i></div>
+        <div class="rule"></div>
         <p class="hero-sub">{hero?.subtitle}</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href={site.booking_url} target="_blank" rel="noopener">{t.book}</a>
@@ -74,18 +84,7 @@ const ticks = Array.from({ length: 72 }, (_, i) => {
           </a>
         </div>
       </div>
-
-      <div class="hero-art">
-        {
-          site.hero.image ? (
-            <img class="art" src={withBase(site.hero.image)} alt="" fetchpriority="high" width="896" height="1152" />
-          ) : (
-            <Logo variant="crest" class="hero-crest" />
-          )
-        }
-      </div>
     </div>
-
   </section>
 
   {
@@ -154,7 +153,7 @@ const ticks = Array.from({ length: 72 }, (_, i) => {
       </li>
     </ul>
   </section>
-  <div class="checker" aria-hidden="true"></div>
+  <div class="hazard" aria-hidden="true"></div>
 
   <section class="section">
     <div class="wrap">

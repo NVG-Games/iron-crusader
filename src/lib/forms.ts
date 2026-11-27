@@ -96,7 +96,11 @@ async function refreshSeats(): Promise<void> {
       const total = Number(node.dataset.seatsTotal);
       if (!total) return;
       const left = Math.max(0, total - (counts.get(node.dataset.seatsSlug!) ?? 0));
-      node.textContent = `${node.dataset.seatsLabel}: ${left} ${node.dataset.seatsOf} ${total}`;
+      // Stat boxes on the datasheets only have room for the bare numbers.
+      node.textContent =
+        node.dataset.seatsShort !== undefined
+          ? `${left}/${total}`
+          : `${node.dataset.seatsLabel}: ${left} ${node.dataset.seatsOf} ${total}`;
     });
   } catch {
     /* counts are a nicety: keep the static seat total on failure */

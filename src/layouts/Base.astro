@@ -1,8 +1,8 @@
 ---
-import '@fontsource/pirata-one';
-import '@fontsource/forum';
-import '@fontsource-variable/alegreya';
-import '@fontsource-variable/alegreya/wght-italic.css';
+import '@fontsource-variable/oswald';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import '@/styles/global.css';
@@ -35,7 +35,7 @@ const ogImage = image || site.hero.image;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={desc} />
-    <meta name="theme-color" content="#e7dcc4" />
+    <meta name="theme-color" content="#08090a" />
     <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
     <link rel="canonical" href={canonical} />
     {locales.map((code) => <link rel="alternate" hreflang={localeNames[code].html} href={new URL(localePath(code, path), Astro.site)} />)}

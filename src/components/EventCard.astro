@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, Clock, Users } from '@lucide/astro';
+import { Clock, Users } from '@lucide/astro';
 import { useT, type Lang } from '@/i18n/ui';
 import { localePath, withBase } from '@/lib/paths';
 import { dayNumber, monthShort, timeOf, weekday } from '@/lib/dates';
@@ -9,7 +9,7 @@ import type { ClubEvent } from '@/lib/content';
 interface Props {
   event: ClubEvent;
   lang: Lang;
-  /** "bill" is the illustrated card; "row" is a line of the full ledger. */
+  /** "bill" is the datasheet card; "row" is a line of the full roster. */
   variant?: 'bill' | 'row';
   past?: boolean;
 }
@@ -26,40 +26,41 @@ const showSeats = event.seats > 0 && !past;
 {
   variant === 'bill' ? (
     <article class="bill">
-      <span class={`pennant pennant-${event.type}`}>{typeLabel}</span>
       <div class="bill-art">
         <img class="art" src={picture} alt="" loading="lazy" />
+        <span class={`pennant pennant-${event.type}`}>{typeLabel}</span>
       </div>
-      <div class="bill-body">
-        <div class="date-block">
-          <b>{dayNumber(event.date)}</b>
-          <span>{monthShort(lang, event.date)}</span>
-        </div>
+      <header class="bill-head">
         <h3>
           <a href={href}>{copy.title}</a>
         </h3>
-        <p>{copy.summary}</p>
-        <div class="event-meta">
-          <span>
-            <Clock />
-            {weekday(lang, event.date)}
-            {time && `, ${time}`}
-          </span>
-          {showSeats && (
-            <span>
-              <Users />
-              <span
-                data-seats-slug={event.signup ? event.slug : undefined}
-                data-seats-total={event.seats}
-                data-seats-label={t.events.seats_left}
-                data-seats-of={t.events.of}
-              >
-                {event.seats} {t.events.seats}
-              </span>
-            </span>
+      </header>
+      <dl class="stats">
+        <div class="stat">
+          <dt>{t.stats.date}</dt>
+          <dd>
+            {dayNumber(event.date)} {monthShort(lang, event.date)}
+          </dd>
+        </div>
+        <div class="stat">
+          <dt>{t.stats.time}</dt>
+          <dd>{time || '—'}</dd>
+        </div>
+        <div class="stat">
+          <dt>{t.stats.seats}</dt>
+          {showSeats ? (
+            <dd data-seats-slug={event.signup ? event.slug : undefined} data-seats-total={event.seats} data-seats-short>
+              {event.seats}
+            </dd>
+          ) : (
+            <dd>∞</dd>
           )}
         </div>
-      </div>
+      </dl>
+      <p class="bill-text">{copy.summary}</p>
+      <footer class="bill-keys">
+        <b>{t.events.format}:</b> {typeLabel}, {weekday(lang, event.date)}
+      </footer>
     </article>
   ) : (
     <article class:list={['ledger-row', { 'is-past': past }]}>
@@ -94,10 +95,9 @@ const showSeats = event.seats > 0 && !past;
           )}
         </div>
       </div>
-      <span class="link-arrow" aria-hidden="true">
-        {t.events.details}
-        <ArrowRight />
-      </span>
+      <div class="ledger-thumb" aria-hidden="true">
+        <img class="art" src={picture} alt="" loading="lazy" />
+      </div>
     </article>
   )
 }

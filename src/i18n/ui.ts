@@ -52,6 +52,14 @@ const ru = {
       other: 'Событие',
     },
   },
+  credits: {
+    title: 'Фотографии',
+    lead: 'На сайте использованы фотографии со свободными лицензиями. Спасибо их авторам.',
+    note: 'Фото обрезаны и затемнены под оформление сайта, первое переведено в чёрно-белое. Изменённые версии распространяются на условиях тех же лицензий.',
+    link: 'Авторы фотографий',
+    source: 'Источник',
+  },
+  stats: { date: 'Дата', time: 'Время', seats: 'Мест' },
   activities: { title: 'Чем заняться в клубе', all: 'О клубе' },
   steps: {
     title: 'Как попасть в клуб',
@@ -182,6 +190,14 @@ const ro: Dict = {
       other: 'Eveniment',
     },
   },
+  credits: {
+    title: 'Fotografii',
+    lead: 'Pe site sunt folosite fotografii cu licențe libere. Mulțumim autorilor.',
+    note: 'Fotografiile au fost decupate și întunecate pentru designul site-ului, prima a fost convertită în alb-negru. Versiunile modificate sunt distribuite în condițiile acelorași licențe.',
+    link: 'Autorii fotografiilor',
+    source: 'Sursă',
+  },
+  stats: { date: 'Data', time: 'Ora', seats: 'Locuri' },
   activities: { title: 'Ce poți face la club', all: 'Despre club' },
   steps: {
     title: 'Cum intri în club',
@@ -310,6 +326,14 @@ const uk: Dict = {
       other: 'Подія',
     },
   },
+  credits: {
+    title: 'Фотографії',
+    lead: 'На сайті використано фотографії з вільними ліцензіями. Дякуємо їхнім авторам.',
+    note: 'Фото обрізано й затемнено під оформлення сайту, перше переведено в чорно-біле. Змінені версії поширюються на умовах тих самих ліцензій.',
+    link: 'Автори фотографій',
+    source: 'Джерело',
+  },
+  stats: { date: 'Дата', time: 'Час', seats: 'Місць' },
   activities: { title: 'Чим зайнятися в клубі', all: 'Про клуб' },
   steps: {
     title: 'Як потрапити до клубу',
