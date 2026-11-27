@@ -1,0 +1,24 @@
+{
+  "slug": "vecher-pokrasa",
+  "type": "painting",
+  "date": "2026-12-15T18:00",
+  "featured": false,
+  "signup": false,
+  "seats": 0,
+  "image": "",
+  "ru": {
+    "title": "Вечер покраса",
+    "summary": "Общий стол, лампы и разговоры о хобби.",
+    "text": "Приносите модели, кисти и краски.\nТема вечера: быстрый покрас пехоты для игры на столе.\nНовичкам покажем основы: грунт, базовые цвета, проливка."
+  },
+  "ro": {
+    "title": "Seară de pictat",
+    "summary": "Masă comună, lămpi și discuții despre hobby.",
+    "text": "Adu-ți modelele, pensulele și vopselele.\nTema serii: pictat rapid de infanterie pentru masa de joc.\nÎncepătorilor le arătăm bazele: grund, culori de bază, wash."
+  },
+  "uk": {
+    "title": "Вечір фарбування",
+    "summary": "Спільний стіл, лампи й розмови про хобі.",
+    "text": "Приносьте моделі, пензлі та фарби.\nТема вечора: швидке фарбування піхоти для гри на столі.\nНовачкам покажемо основи: ґрунт, базові кольори, проливка."
+  }
+}

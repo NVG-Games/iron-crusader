@@ -1,0 +1,40 @@
+---
+import { Swords, Paintbrush, Dices, Users, Shield, BookOpen } from '@lucide/astro';
+import type { Lang } from '@/i18n/ui';
+import { withBase } from '@/lib/paths';
+import { club } from '@/lib/content';
+
+interface Props {
+  lang: Lang;
+  wide?: boolean;
+}
+const { lang, wide = false } = Astro.props;
+const icons = { swords: Swords, brush: Paintbrush, dice: Dices, users: Users, shield: Shield, book: BookOpen };
+const iconFor = (key: string) => icons[key as keyof typeof icons] ?? Shield;
+---
+
+<ul class:list={['tiles', { 'tiles-wide': wide }]}>
+  {
+    club.activities.map((item, index) => {
+      const Icon = iconFor(item.icon);
+      return (
+        <li class="tile">
+          {item.image ? (
+            <div class="tile-image">
+              <img src={withBase(item.image)} alt="" loading="lazy" />
+            </div>
+          ) : (
+            <div class="tile-icon">
+              <Icon />
+            </div>
+          )}
+          <span class="tile-num" aria-hidden="true">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          <h3>{item[lang].title}</h3>
+          <p>{item[lang].text}</p>
+        </li>
+      );
+    })
+  }
+</ul>

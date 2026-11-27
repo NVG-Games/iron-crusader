@@ -1,0 +1,119 @@
+---
+import { ArrowRight } from '@lucide/astro';
+import Base from '@/layouts/Base.astro';
+import { locales, useT, type Lang } from '@/i18n/ui';
+import { club } from '@/lib/content';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+---
+
+<Base lang={lang} path="join/" title={t.join.title} description={t.join.lead}>
+  <header class="page-head">
+    <div class="wrap">
+      <span class="kicker">{t.nav.join}</span>
+      <h1>{t.join.title}</h1>
+      <p class="section-lead">{t.join.lead}</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="panel panel-accent">
+        <form
+          class="form"
+          data-table="requests"
+          data-msg-ok={t.form.ok}
+          data-msg-error={t.form.error}
+          data-msg-sending={t.form.sending}
+          data-msg-unconfigured={t.form.not_configured}
+        >
+          <input type="hidden" name="lang" value={lang} />
+          <div class="hp" aria-hidden="true">
+            <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+          </div>
+
+          <fieldset class="field">
+            <legend>{t.join.kind}</legend>
+            <div class="chips">
+              <label class="chip">
+                <input type="radio" name="kind" value="join" checked />
+                <span>{t.join.kind_join}</span>
+              </label>
+              <label class="chip">
+                <input type="radio" name="kind" value="question" />
+                <span>{t.join.kind_question}</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="join-name">{t.join.name}</label>
+            <input
+              class="field-input"
+              id="join-name"
+              name="name"
+              required
+              maxlength="80"
+              autocomplete="given-name"
+              placeholder={t.join.name_ph}
+            />
+          </div>
+
+          <div class="field">
+            <label for="join-contact">{t.join.contact}</label>
+            <input
+              class="field-input"
+              id="join-contact"
+              name="contact"
+              required
+              minlength="2"
+              maxlength="120"
+              placeholder={t.join.contact_ph}
+            />
+            <p class="field-hint">{t.join.contact_hint}</p>
+          </div>
+
+          <fieldset class="field">
+            <legend>{t.join.interests}</legend>
+            <div class="chips">
+              {
+                club.activities.map((item) => (
+                  <label class="chip">
+                    <input type="checkbox" name="interests[]" value={item.icon} />
+                    <span>{item[lang].title}</span>
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="join-message">{t.join.message}</label>
+            <textarea class="field-input" id="join-message" name="message" maxlength="2000" placeholder={t.join.message_ph}
+            ></textarea>
+          </div>
+
+          <div class="form-foot">
+            <button class="btn btn-primary" type="submit">
+              {t.join.submit}
+              <ArrowRight />
+            </button>
+          </div>
+          <p class="form-status" data-status role="status"></p>
+        </form>
+      </div>
+
+      <aside class="panel">
+        <h2>{t.join.aside_title}</h2>
+        <ol class="checklist">
+          {t.join.aside.map((line) => <li>{line}</li>)}
+        </ol>
+      </aside>
+    </div>
+  </section>
+</Base>

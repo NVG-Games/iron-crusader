@@ -1,0 +1,89 @@
+---
+import { Menu, CalendarCheck } from '@lucide/astro';
+import Logo from './Logo.astro';
+import { locales, localeNames, useT, type Lang } from '@/i18n/ui';
+import { localePath, withBase } from '@/lib/paths';
+import { site } from '@/lib/content';
+
+interface Props {
+  lang: Lang;
+  /** Page path inside the locale, e.g. "events/" ("" for the home page). */
+  path: string;
+}
+const { lang, path } = Astro.props;
+const t = useT(lang);
+const section = path.split('/')[0];
+
+const links = [
+  { key: 'events', href: 'events/', label: t.nav.events },
+  { key: 'club', href: 'club/', label: t.nav.club },
+  { key: 'gallery', href: 'gallery/', label: t.nav.gallery },
+  { key: 'visit', href: 'visit/', label: t.nav.visit },
+  { key: 'join', href: 'join/', label: t.nav.join },
+];
+---
+
+<header class="site-header" data-header>
+  <div class="wrap">
+    <a class="brand" href={localePath(lang)} aria-label={site.name}>
+      {site.logo ? <img src={withBase(site.logo)} alt="" /> : <Logo class="brand-mark" />}
+      <span class="brand-name">{site.name}</span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+      <Menu />
+      <span class="sr-only">{t.menu}</span>
+    </button>
+
+    <nav class="nav" id="site-nav" aria-label={t.menu}>
+      {
+        links.map((link) => (
+          <a href={localePath(lang, link.href)} aria-current={section === link.key ? 'page' : undefined}>
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="header-tools">
+      <div class="langs">
+        {
+          locales.map((code) => (
+            <a
+              href={localePath(code, path)}
+              hreflang={localeNames[code].html}
+              lang={localeNames[code].html}
+              title={localeNames[code].full}
+              aria-current={code === lang ? 'true' : undefined}
+              data-lang={code}
+            >
+              {localeNames[code].short}
+            </a>
+          ))
+        }
+      </div>
+      <a class="btn btn-primary btn-sm" href={site.booking_url} target="_blank" rel="noopener">
+        <CalendarCheck />
+        {t.book}
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  toggle?.addEventListener('click', () => {
+    const open = header!.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  document.querySelectorAll<HTMLAnchorElement>('[data-lang]').forEach((link) => {
+    link.addEventListener('click', () => {
+      try {
+        localStorage.setItem('ic-lang', link.dataset.lang!);
+      } catch {
+        /* storage unavailable: the link still works */
+      }
+    });
+  });
+</script>

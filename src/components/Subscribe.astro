@@ -1,0 +1,46 @@
+---
+import { useT, type Lang } from '@/i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+
+<section class="band" aria-labelledby="subscribe-title">
+  <div class="wrap">
+    <div>
+      <h2 id="subscribe-title">{t.subscribe.title}</h2>
+      <p>{t.subscribe.text}</p>
+    </div>
+    <form
+      data-table="subscribers"
+      data-msg-ok={t.subscribe.ok}
+      data-msg-duplicate={t.subscribe.ok}
+      data-msg-error={t.form.error}
+      data-msg-sending={t.form.sending}
+      data-msg-unconfigured={t.form.not_configured}
+    >
+      <input type="hidden" name="lang" value={lang} />
+      <div class="hp" aria-hidden="true">
+        <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+      </div>
+      <div class="inline-form">
+        <label class="sr-only" for="subscribe-email">{t.subscribe.email}</label>
+        <input
+          class="field-input"
+          id="subscribe-email"
+          type="email"
+          name="email"
+          required
+          maxlength="160"
+          autocomplete="email"
+          placeholder={t.subscribe.email_ph}
+        />
+        <button class="btn btn-primary" type="submit">{t.subscribe.submit}</button>
+      </div>
+      <p class="form-status" data-status role="status" style="margin-top:12px"></p>
+    </form>
+  </div>
+</section>

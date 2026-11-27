@@ -1,0 +1,24 @@
+{
+  "slug": "dnd-vanshot",
+  "type": "rpg",
+  "date": "2026-12-18T18:30",
+  "featured": false,
+  "signup": true,
+  "seats": 5,
+  "image": "",
+  "ru": {
+    "title": "D&D: ваншот для новичков",
+    "summary": "Одна история за один вечер, персонажи готовы.",
+    "text": "Приключение на один вечер для тех, кто никогда не играл в ролевые игры.\nГотовые персонажи, правила объясним по ходу.\nПять мест за столом."
+  },
+  "ro": {
+    "title": "D&D: one-shot pentru începători",
+    "summary": "O poveste într-o singură seară, personaje gata făcute.",
+    "text": "O aventură de o seară pentru cei care nu au jucat niciodată jocuri de rol.\nPersonaje gata făcute, regulile le explicăm pe parcurs.\nCinci locuri la masă."
+  },
+  "uk": {
+    "title": "D&D: ваншот для новачків",
+    "summary": "Одна історія за один вечір, персонажі готові.",
+    "text": "Пригода на один вечір для тих, хто ніколи не грав у рольові ігри.\nГотові персонажі, правила пояснимо в процесі.\nП'ять місць за столом."
+  }
+}

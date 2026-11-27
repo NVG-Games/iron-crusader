@@ -1,0 +1,225 @@
+---
+import { ArrowRight, CalendarCheck, Clock, Heart, MapPin } from '@lucide/astro';
+import Base from '@/layouts/Base.astro';
+import Logo from '@/components/Logo.astro';
+import EventCard from '@/components/EventCard.astro';
+import Activities from '@/components/Activities.astro';
+import Steps from '@/components/Steps.astro';
+import Visit from '@/components/Visit.astro';
+import Subscribe from '@/components/Subscribe.astro';
+import { locales, useT, type Lang } from '@/i18n/ui';
+import { localePath, withBase } from '@/lib/paths';
+import { albums, nextEvent, site, upcomingEvents } from '@/lib/content';
+import { dayNumber, monthShort, timeOf, weekday } from '@/lib/dates';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const hero = site.hero[lang];
+const titleWords = hero.title.trim().split(/\s+/);
+const featured = nextEvent();
+const upcoming = upcomingEvents().slice(0, 3);
+const photos = albums.flatMap((album) => album.photos).slice(0, 5);
+---
+
+<Base lang={lang}>
+  <section class="hero">
+    <div class:list={['hero-bg', { 'has-image': site.hero.image }]}>
+      {site.hero.image && <img src={withBase(site.hero.image)} alt="" fetchpriority="high" />}
+    </div>
+    {
+      !site.hero.image && (
+        <>
+          <div class="hero-slash" />
+          <Logo class="hero-emblem" />
+        </>
+      )
+    }
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">{hero.kicker}</span>
+        <h1>
+          {
+            titleWords.map((word, index) => (
+              <span class={titleWords.length > 1 && index === titleWords.length - 1 ? 'outline' : undefined}>{word}</span>
+            ))
+          }
+        </h1>
+        <p class="hero-sub">{hero.subtitle}</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={site.booking_url} target="_blank" rel="noopener">
+            <CalendarCheck />
+            {t.book}
+          </a>
+          <a class="btn btn-ghost" href={localePath(lang, 'join/')}>
+            {t.join_cta}
+            <ArrowRight />
+          </a>
+        </div>
+      </div>
+
+      {
+        featured && (
+          <a class="next-card" href={localePath(lang, `events/${featured.slug}/`)}>
+            <span class="next-label">{t.next_event}</span>
+            <div class="next-date">
+              <b>{dayNumber(featured.date)}</b>
+              <span>
+                {monthShort(lang, featured.date)}
+                <small>
+                  {weekday(lang, featured.date)}
+                  {timeOf(featured.date) && `, ${timeOf(featured.date)}`}
+                </small>
+              </span>
+            </div>
+            <h2>{featured[lang].title}</h2>
+            <p>{featured[lang].summary}</p>
+            <div class="next-foot">
+              <span
+                data-seats-slug={featured.signup && featured.seats > 0 ? featured.slug : undefined}
+                data-seats-total={featured.seats}
+                data-seats-label={t.events.seats_left}
+                data-seats-of={t.events.of}
+              >
+                {featured.seats > 0 ? `${featured.seats} ${t.events.seats}` : t.events.types[featured.type]}
+              </span>
+              <span class="link-arrow">
+                {featured.signup ? t.events.signup : t.events.details}
+                <ArrowRight />
+              </span>
+            </div>
+          </a>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="info-strip" aria-label={t.footer.contacts}>
+    <ul class="wrap">
+      <li>
+        <MapPin />
+        <div>
+          <div class="info-label">{t.info.address}</div>
+          <div class="info-value"><a href="#visit">{site.address[lang]}</a></div>
+        </div>
+      </li>
+      <li>
+        <Clock />
+        <div>
+          <div class="info-label">{t.info.hours}</div>
+          <div class="info-value">{t.info.daily}, {site.hours.open}–{site.hours.close}</div>
+          <div
+            class="info-note"
+            hidden
+            data-open-status
+            data-open={site.hours.open}
+            data-close={site.hours.close}
+            data-label-open={t.info.open_now}
+            data-label-closed={t.info.closed_now}
+          >
+            <span class="status-dot"></span><span data-open-label></span>
+          </div>
+        </div>
+      </li>
+      <li>
+        <Heart />
+        <div>
+          <div class="info-label">{t.info.entry}</div>
+          <div class="info-value">{t.info.free}</div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">{t.events.upcoming}</span>
+          <h2>{t.events.title}</h2>
+        </div>
+        <a class="link-arrow" href={localePath(lang, 'events/')}>
+          {t.events.all}
+          <ArrowRight />
+        </a>
+      </div>
+      {
+        upcoming.length > 0 ? (
+          <div class="event-grid">
+            {upcoming.map((event) => (
+              <EventCard event={event} lang={lang} />
+            ))}
+          </div>
+        ) : (
+          <p class="empty">{t.events.none}</p>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">{t.nav.club}</span>
+          <h2>{t.activities.title}</h2>
+        </div>
+        <a class="link-arrow" href={localePath(lang, 'club/')}>
+          {t.activities.all}
+          <ArrowRight />
+        </a>
+      </div>
+      <Activities lang={lang} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">{t.nav.join}</span>
+          <h2>{t.steps.title}</h2>
+          <p class="section-lead">{t.steps.lead}</p>
+        </div>
+      </div>
+      <Steps lang={lang} />
+    </div>
+  </section>
+
+  {
+    photos.length > 0 && (
+      <section class="section section-alt">
+        <div class="wrap">
+          <div class="section-head">
+            <div>
+              <span class="kicker">{t.gallery.lead}</span>
+              <h2>{t.gallery.title}</h2>
+            </div>
+            <a class="link-arrow" href={localePath(lang, 'gallery/')}>
+              {t.gallery.all}
+              <ArrowRight />
+            </a>
+          </div>
+          <div class="gallery-grid">
+            {photos.map((photo) => (
+              <a class="shot" href={localePath(lang, 'gallery/')}>
+                <img src={withBase(photo)} alt="" loading="lazy" />
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section" id="visit">
+    <div class="wrap">
+      <Visit lang={lang} />
+    </div>
+  </section>
+
+  <Subscribe lang={lang} />
+</Base>

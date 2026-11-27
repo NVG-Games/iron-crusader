@@ -1,0 +1,75 @@
+---
+import Base from '@/layouts/Base.astro';
+import { locales, localeNames, useT, type Lang } from '@/i18n/ui';
+import { withBase } from '@/lib/paths';
+import { albums } from '@/lib/content';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const dateOf = (value: string) =>
+  value
+    ? new Intl.DateTimeFormat(localeNames[lang].intl, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
+        new Date(`${value.slice(0, 10)}T00:00:00Z`),
+      )
+    : '';
+---
+
+<Base lang={lang} path="gallery/" title={t.gallery.title} description={t.gallery.lead}>
+  <header class="page-head">
+    <div class="wrap">
+      <span class="kicker">{t.nav.gallery}</span>
+      <h1>{t.gallery.title}</h1>
+      <p class="section-lead">{t.gallery.lead}</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap">
+      {
+        albums.length > 0 ? (
+          albums.map((album) => (
+            <div class="album">
+              <div class="album-head">
+                <h2>{album[lang]?.title}</h2>
+                <time datetime={album.date}>{dateOf(album.date)}</time>
+              </div>
+              <div class="gallery-grid">
+                {album.photos.map((photo) => (
+                  <button class="shot" type="button" data-photo={withBase(photo)}>
+                    <img src={withBase(photo)} alt={album[lang]?.title ?? ''} loading="lazy" />
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))
+        ) : (
+          <div class="empty">
+            <h3>{t.gallery.empty_title}</h3>
+            <p>{t.gallery.empty_text}</p>
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <dialog class="lightbox" data-lightbox>
+    <img alt="" />
+  </dialog>
+</Base>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+  const image = dialog?.querySelector('img');
+  document.querySelectorAll<HTMLButtonElement>('[data-photo]').forEach((button) => {
+    button.addEventListener('click', () => {
+      if (!dialog || !image) return;
+      image.src = button.dataset.photo!;
+      dialog.showModal();
+    });
+  });
+  dialog?.addEventListener('click', () => dialog.close());
+</script>

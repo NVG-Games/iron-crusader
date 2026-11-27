@@ -1,0 +1,68 @@
+---
+import { MapPin, Clock, Heart, ArrowRight } from '@lucide/astro';
+import { useT, type Lang } from '@/i18n/ui';
+import { site } from '@/lib/content';
+
+interface Props {
+  lang: Lang;
+  /** Heading level for the block title; omit to render no title (page already has one). */
+  heading?: boolean;
+}
+const { lang, heading = true } = Astro.props;
+const t = useT(lang);
+const query = encodeURIComponent(site.map_query);
+const mapEmbed = `https://www.google.com/maps?q=${query}&z=16&output=embed`;
+const mapLink = `https://www.google.com/maps/search/?api=1&query=${query}`;
+---
+
+<div class="visit">
+  <div>
+    {
+      heading && (
+        <>
+          <span class="kicker">{t.info.address}</span>
+          <h2 style="margin-top:16px;font-size:clamp(2.1rem,4.6vw,3.5rem)">{t.visit.title}</h2>
+        </>
+      )
+    }
+    <dl class="visit-list">
+      <div>
+        <MapPin />
+        <div>
+          <dt class="info-label">{t.info.address}</dt>
+          <dd class="info-value">{site.address[lang]}</dd>
+        </div>
+      </div>
+      <div>
+        <Clock />
+        <div>
+          <dt class="info-label">{t.info.hours}</dt>
+          <dd class="info-value">{t.info.daily}, {site.hours.open}–{site.hours.close}</dd>
+        </div>
+      </div>
+      <div>
+        <Heart />
+        <div>
+          <dt class="info-label">{t.info.entry}</dt>
+          <dd class="info-value">{t.info.free}</dd>
+        </div>
+      </div>
+    </dl>
+    {
+      site.directions[lang] && (
+        <p class="section-lead">
+          <strong style="color:var(--bone)">{t.visit.first_time}.</strong> {site.directions[lang]}
+        </p>
+      )
+    }
+    <div class="visit-actions">
+      <a class="btn btn-ghost" href={mapLink} target="_blank" rel="noopener">
+        {t.visit.open_map}
+        <ArrowRight />
+      </a>
+    </div>
+  </div>
+  <div class="map">
+    <iframe src={mapEmbed} title={site.address[lang]} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</div>

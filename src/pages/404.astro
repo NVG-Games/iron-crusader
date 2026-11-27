@@ -1,0 +1,32 @@
+---
+import Base from '@/layouts/Base.astro';
+import { defaultLang, locales, useT } from '@/i18n/ui';
+import { localePath } from '@/lib/paths';
+
+// GitHub Pages serves one 404 page for every language, so it shows all three.
+const lang = defaultLang;
+---
+
+<Base lang={lang} title={useT(lang).notfound.title}>
+  <header class="page-head" style="min-height:60vh;display:flex;align-items:center">
+    <div class="wrap">
+      <span class="kicker">404</span>
+      {
+        locales.map((code) => {
+          const t = useT(code);
+          return (
+            <div style="margin-top:28px">
+              <h1 style="font-size:clamp(1.8rem,4vw,3rem)">{t.notfound.title}</h1>
+              <p class="section-lead">{t.notfound.text}</p>
+              <p style="margin-top:14px">
+                <a class="link-arrow" href={localePath(code)}>
+                  {t.notfound.home}
+                </a>
+              </p>
+            </div>
+          );
+        })
+      }
+    </div>
+  </header>
+</Base>

@@ -1,0 +1,126 @@
+{
+  "activities": [
+    {
+      "icon": "swords",
+      "image": "",
+      "ru": {
+        "title": "Варгеймы",
+        "text": "Warhammer 40,000, Age of Sigmar, Kill Team и другие системы. Столы с террейном, партии по записи и клубные турниры."
+      },
+      "ro": {
+        "title": "Wargame-uri",
+        "text": "Warhammer 40,000, Age of Sigmar, Kill Team și alte sisteme. Mese cu teren, partide cu rezervare și turnee de club."
+      },
+      "uk": {
+        "title": "Варгейми",
+        "text": "Warhammer 40,000, Age of Sigmar, Kill Team та інші системи. Столи з терейном, партії за записом і клубні турніри."
+      }
+    },
+    {
+      "icon": "brush",
+      "image": "",
+      "ru": {
+        "title": "Покрас миниатюр",
+        "text": "Вечера покраса за общим столом. Приносите свои модели и краски, опытные участники подскажут технику."
+      },
+      "ro": {
+        "title": "Pictat miniaturi",
+        "text": "Seri de pictat la masa comună. Adu-ți modelele și vopselele, membrii cu experiență te ajută cu tehnica."
+      },
+      "uk": {
+        "title": "Фарбування мініатюр",
+        "text": "Вечори фарбування за спільним столом. Приносьте свої моделі та фарби, досвідчені учасники підкажуть техніку."
+      }
+    },
+    {
+      "icon": "dice",
+      "image": "",
+      "ru": {
+        "title": "Ролевые игры",
+        "text": "D&D и другие настольные ролевые игры: ваншоты для знакомства и длинные кампании со своими мастерами."
+      },
+      "ro": {
+        "title": "Jocuri de rol",
+        "text": "D&D și alte jocuri de rol de masă: one-shot-uri pentru început și campanii lungi cu maeștrii clubului."
+      },
+      "uk": {
+        "title": "Рольові ігри",
+        "text": "D&D та інші настільні рольові ігри: ваншоти для знайомства й довгі кампанії з власними майстрами."
+      }
+    },
+    {
+      "icon": "users",
+      "image": "",
+      "ru": {
+        "title": "Новичкам",
+        "text": "Армия и знание правил не нужны. Расскажем, с чего начать, дадим попробовать и сыграем обучающую партию."
+      },
+      "ro": {
+        "title": "Pentru începători",
+        "text": "Nu ai nevoie de armată sau de reguli învățate. Îți spunem de unde să începi și jucăm o partidă demonstrativă."
+      },
+      "uk": {
+        "title": "Новачкам",
+        "text": "Армія і знання правил не потрібні. Розкажемо, з чого почати, дамо спробувати й зіграємо навчальну партію."
+      }
+    }
+  ],
+  "faq": [
+    {
+      "ru": {
+        "q": "Сколько стоит участие?",
+        "a": "Нисколько. Клуб некоммерческий: его содержат сами участники, чтобы было где играть."
+      },
+      "ro": {
+        "q": "Cât costă participarea?",
+        "a": "Nimic. Clubul este non-profit: îl întrețin chiar membrii, ca să avem unde juca."
+      },
+      "uk": {
+        "q": "Скільки коштує участь?",
+        "a": "Ніскільки. Клуб некомерційний: його утримують самі учасники, щоб було де грати."
+      }
+    },
+    {
+      "ru": {
+        "q": "Как попасть в клуб?",
+        "a": "Оставьте заявку на сайте. Мы напишем вам в Telegram и пригласим в закрытую группу клуба."
+      },
+      "ro": {
+        "q": "Cum intru în club?",
+        "a": "Lasă o cerere pe site. Îți scriem pe Telegram și te invităm în grupul privat al clubului."
+      },
+      "uk": {
+        "q": "Як потрапити до клубу?",
+        "a": "Залиште заявку на сайті. Ми напишемо вам у Telegram і запросимо до закритої групи клубу."
+      }
+    },
+    {
+      "ru": {
+        "q": "Нужно ли бронировать стол?",
+        "a": "Да, если хотите играть в конкретное время. Стол и время выбираются на сайте бронирования, вход через Telegram."
+      },
+      "ro": {
+        "q": "Trebuie să rezerv o masă?",
+        "a": "Da, dacă vrei să joci la o oră anume. Masa și ora se aleg pe site-ul de rezervări, cu autentificare prin Telegram."
+      },
+      "uk": {
+        "q": "Чи треба бронювати стіл?",
+        "a": "Так, якщо хочете грати в конкретний час. Стіл і час обираються на сайті бронювання, вхід через Telegram."
+      }
+    },
+    {
+      "ru": {
+        "q": "У меня нет своей армии. Можно прийти?",
+        "a": "Можно. Приходите посмотреть партии, задать вопросы и попробовать обучающую игру."
+      },
+      "ro": {
+        "q": "Nu am armată proprie. Pot veni?",
+        "a": "Da. Vino să vezi partide, să pui întrebări și să încerci un joc demonstrativ."
+      },
+      "uk": {
+        "q": "У мене немає своєї армії. Можна прийти?",
+        "a": "Можна. Приходьте подивитися партії, поставити запитання і спробувати навчальну гру."
+      }
+    }
+  ]
+}

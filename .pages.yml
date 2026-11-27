@@ -1,0 +1,287 @@
+# Pages CMS configuration (https://pagescms.org).
+# Editors change the site at app.pagescms.org; every save is a commit to this
+# repository, and a commit to main redeploys the site.
+#
+# Repeated field groups (one per language) are shared with YAML anchors:
+# "&name" defines a block, "*name" reuses it.
+
+media:
+  input: public/media
+  output: /media
+  rename: safe
+  categories: [image]
+
+content:
+  - name: events
+    label: Афиша
+    type: collection
+    path: src/content/events
+    format: json
+    filename:
+      template: '{fields.slug}.json'
+      field: false
+    view:
+      primary: slug
+      fields: [slug, ru.title, date, type, featured]
+      sort: [date, slug]
+      search: [slug, ru.title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: slug
+        label: Адрес страницы
+        type: string
+        required: true
+        pattern:
+          regex: '^[a-z0-9][a-z0-9-]*$'
+          message: Только латинские строчные буквы, цифры и дефис, например turnir-40k-yanvar
+        description: Короткое имя латиницей. Из него получается ссылка на событие; после публикации лучше не менять.
+      - name: type
+        label: Тип
+        type: select
+        required: true
+        default: tournament
+        options:
+          values:
+            - { name: tournament, label: Турнир }
+            - { name: painting, label: Покрас }
+            - { name: rpg, label: Ролевая игра }
+            - { name: open, label: Открытый день }
+            - { name: other, label: Другое }
+      - name: date
+        label: Дата и время начала
+        type: date
+        required: true
+        options:
+          time: true
+          format: "yyyy-MM-dd'T'HH:mm"
+      - name: featured
+        label: Закрепить в шапке главной
+        type: boolean
+        default: false
+        description: Закреплённое событие показывается в шапке, даже если оно не самое ближайшее.
+      - name: signup
+        label: Открыть запись на сайте
+        type: boolean
+        default: false
+      - name: seats
+        label: Количество мест
+        type: number
+        default: 0
+        description: 0 — без ограничения, счётчик мест не показывается.
+      - name: image
+        label: Картинка
+        type: image
+        description: Необязательно. Горизонтальная, от 1600 px по ширине.
+      - name: ru
+        label: Русский
+        type: object
+        fields: &eventText
+          - { name: title, label: Название, type: string, required: true }
+          - { name: summary, label: Коротко (одна строка в карточке), type: string }
+          - name: text
+            label: Описание
+            type: text
+            description: Каждая новая строка станет отдельным абзацем.
+      - name: ro
+        label: Română
+        type: object
+        fields: *eventText
+      - name: uk
+        label: Українська
+        type: object
+        fields: *eventText
+
+  - name: gallery
+    label: Галерея
+    type: collection
+    path: src/content/gallery
+    format: json
+    filename:
+      template: '{fields.slug}.json'
+      field: false
+    view:
+      primary: slug
+      fields: [slug, ru.title, date]
+      sort: [date, slug]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: slug
+        label: Имя альбома
+        type: string
+        required: true
+        pattern:
+          regex: '^[a-z0-9][a-z0-9-]*$'
+          message: Только латинские строчные буквы, цифры и дефис, например turnir-dekabr-2026
+      - name: date
+        label: Дата
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: photos
+        label: Фотографии
+        type: image
+        options:
+          multiple: true
+          unique: true
+          extensions: [jpg, jpeg, png, webp]
+        description: Лучше 10–20 отобранных кадров, до 2000 px по длинной стороне.
+      - name: ru
+        label: Русский
+        type: object
+        fields: &albumText
+          - { name: title, label: Название альбома, type: string, required: true }
+      - name: ro
+        label: Română
+        type: object
+        fields: *albumText
+      - name: uk
+        label: Українська
+        type: object
+        fields: *albumText
+
+  - name: site
+    label: Шапка и контакты
+    type: file
+    path: src/content/site.json
+    format: json
+    fields:
+      - { name: name, label: Название клуба, type: string, required: true }
+      - name: preview_notice
+        label: Показывать полоску «Сайт в разработке»
+        type: boolean
+      - name: logo
+        label: Логотип
+        type: image
+        description: Необязательно. Без картинки показывается встроенный знак. Лучше SVG или PNG с прозрачным фоном.
+      - name: booking_url
+        label: Ссылка на сайт бронирования
+        type: string
+        required: true
+      - name: hours
+        label: Часы работы
+        type: object
+        fields:
+          - { name: open, label: Открытие, type: string, description: 'В формате 10:00' }
+          - { name: close, label: Закрытие, type: string, description: 'В формате 22:00' }
+      - name: map_query
+        label: Адрес для карты
+        type: string
+        description: Как его понимает Google Maps, латиницей.
+      - name: hero
+        label: Баннер на главной
+        type: object
+        fields:
+          - name: image
+            label: Картинка баннера
+            type: image
+            description: Необязательно. Горизонтальная, от 2000 px по ширине, главное в кадре — справа. Без картинки показывается знак клуба.
+          - name: ru
+            label: Русский
+            type: object
+            fields: &heroText
+              - { name: kicker, label: Строка над заголовком, type: string }
+              - { name: title, label: Заголовок, type: string, required: true }
+              - { name: subtitle, label: Подзаголовок, type: text }
+          - name: ro
+            label: Română
+            type: object
+            fields: *heroText
+          - name: uk
+            label: Українська
+            type: object
+            fields: *heroText
+      - name: address
+        label: Адрес
+        type: object
+        fields:
+          - { name: ru, label: Русский, type: string }
+          - { name: ro, label: Română, type: string }
+          - { name: uk, label: Українська, type: string }
+      - name: directions
+        label: Как попасть (первый визит)
+        type: object
+        fields:
+          - { name: ru, label: Русский, type: text }
+          - { name: ro, label: Română, type: text }
+          - { name: uk, label: Українська, type: text }
+
+  - name: club
+    label: Клуб и вопросы
+    type: file
+    path: src/content/club.json
+    format: json
+    fields:
+      - name: activities
+        label: Направления
+        type: object
+        list:
+          min: 1
+          max: 8
+          collapsible:
+            collapsed: true
+            summary: '{fields.ru.title}'
+        fields:
+          - name: icon
+            label: Значок
+            type: select
+            default: shield
+            options:
+              values:
+                - { name: swords, label: Мечи }
+                - { name: brush, label: Кисть }
+                - { name: dice, label: Кубики }
+                - { name: users, label: Люди }
+                - { name: shield, label: Щит }
+                - { name: book, label: Книга }
+          - name: image
+            label: Картинка вместо значка
+            type: image
+          - name: ru
+            label: Русский
+            type: object
+            fields: &activityText
+              - { name: title, label: Заголовок, type: string, required: true }
+              - { name: text, label: Текст, type: text }
+          - name: ro
+            label: Română
+            type: object
+            fields: *activityText
+          - name: uk
+            label: Українська
+            type: object
+            fields: *activityText
+      - name: faq
+        label: Частые вопросы
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.ru.q}'
+        fields:
+          - name: ru
+            label: Русский
+            type: object
+            fields: &faqText
+              - { name: q, label: Вопрос, type: string, required: true }
+              - { name: a, label: Ответ, type: text, required: true }
+          - name: ro
+            label: Română
+            type: object
+            fields: *faqText
+          - name: uk
+            label: Українська
+            type: object
+            fields: *faqText
+
+settings:
+  commit:
+    templates:
+      create: 'content: add {path}'
+      update: 'content: update {path}'
+      delete: 'content: remove {path}'
+      rename: 'content: rename {oldPath} to {newPath}'

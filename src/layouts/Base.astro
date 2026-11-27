@@ -1,0 +1,57 @@
+---
+import '@fontsource-variable/oswald';
+import '@fontsource-variable/inter';
+import '@/styles/global.css';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import { locales, localeNames, useT, type Lang } from '@/i18n/ui';
+import { localePath, withBase } from '@/lib/paths';
+import { site } from '@/lib/content';
+
+interface Props {
+  lang: Lang;
+  /** Page path inside the locale, e.g. "events/" ("" for the home page). */
+  path?: string;
+  title?: string;
+  description?: string;
+  image?: string;
+}
+const { lang, path = '', title, description, image } = Astro.props;
+const t = useT(lang);
+const fullTitle = title ? `${title} — ${site.name}` : `${site.name} — ${site.hero[lang].kicker}`;
+const desc = description ?? t.meta_description;
+const canonical = new URL(localePath(lang, path), Astro.site);
+const ogImage = image || site.hero.image;
+---
+
+<!doctype html>
+<html lang={localeNames[lang].html}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <meta name="theme-color" content="#0b0b0c" />
+    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+    <link rel="canonical" href={canonical} />
+    {locales.map((code) => <link rel="alternate" hreflang={localeNames[code].html} href={new URL(localePath(code, path), Astro.site)} />)}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    {ogImage && <meta property="og:image" content={new URL(withBase(ogImage), Astro.site)} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    {site.preview_notice && <p class="notice">{t.preview_notice}</p>}
+    <Header lang={lang} path={path} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    <script>
+      import '@/lib/forms';
+    </script>
+  </body>
+</html>

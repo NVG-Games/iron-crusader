@@ -1,0 +1,24 @@
+{
+  "slug": "turnir-40k-dekabr",
+  "type": "tournament",
+  "date": "2026-12-12T10:00",
+  "featured": true,
+  "signup": true,
+  "seats": 16,
+  "image": "",
+  "ru": {
+    "title": "Клубный турнир Warhammer 40,000",
+    "summary": "2000 очков, три раунда, один день.",
+    "text": "Декабрьский клубный турнир на 16 участников.\nФормат: 2000 очков, три раунда по швейцарской системе.\nРегистрация и расстановка с 10:00, первый раунд в 10:30.\nАрмия должна быть собрана. Покрас приветствуется, но не обязателен."
+  },
+  "ro": {
+    "title": "Turneu de club Warhammer 40,000",
+    "summary": "2000 de puncte, trei runde, o singură zi.",
+    "text": "Turneul de club din decembrie, pentru 16 participanți.\nFormat: 2000 de puncte, trei runde în sistem elvețian.\nÎnregistrarea și pregătirea meselor de la 10:00, prima rundă la 10:30.\nArmata trebuie să fie asamblată. Pictura este binevenită, dar nu obligatorie."
+  },
+  "uk": {
+    "title": "Клубний турнір Warhammer 40,000",
+    "summary": "2000 очок, три раунди, один день.",
+    "text": "Грудневий клубний турнір на 16 учасників.\nФормат: 2000 очок, три раунди за швейцарською системою.\nРеєстрація і розстановка з 10:00, перший раунд о 10:30.\nАрмія має бути зібрана. Фарбування вітається, але не є обов'язковим."
+  }
+}

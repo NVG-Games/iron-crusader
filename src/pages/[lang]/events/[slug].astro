@@ -1,0 +1,150 @@
+---
+import { ArrowLeft } from '@lucide/astro';
+import Base from '@/layouts/Base.astro';
+import { locales, useT, type Lang } from '@/i18n/ui';
+import { localePath, withBase } from '@/lib/paths';
+import { events, paragraphs, site, type ClubEvent } from '@/lib/content';
+import { isUpcoming, longDate, timeOf } from '@/lib/dates';
+
+export function getStaticPaths() {
+  return locales.flatMap((lang) => events.map((event) => ({ params: { lang, slug: event.slug }, props: { event } })));
+}
+
+interface Props {
+  event: ClubEvent;
+}
+const { event } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const copy = event[lang];
+const upcoming = isUpcoming(event.date);
+const time = timeOf(event.date);
+const canSignUp = event.signup && upcoming;
+---
+
+<Base lang={lang} path={`events/${event.slug}/`} title={copy.title} description={copy.summary} image={event.image}>
+  <header class="page-head">
+    <div class="wrap">
+      <a class="crumb" href={localePath(lang, 'events/')}>
+        <ArrowLeft />
+        {t.events.back}
+      </a>
+      <div>
+        <span class={`tag tag-${event.type}`}>{t.events.types[event.type] ?? t.events.types.other}</span>
+      </div>
+      <h1>{copy.title}</h1>
+      <p class="section-lead">{copy.summary}</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        {
+          event.image && (
+            <div class="event-cover">
+              <img src={withBase(event.image)} alt="" />
+            </div>
+          )
+        }
+        <div class="prose">
+          {paragraphs(copy.text).map((line) => <p>{line}</p>)}
+        </div>
+      </div>
+
+      <aside class="stack">
+        <div class="panel panel-accent">
+          <dl class="facts">
+            <div>
+              <dt>{t.events.when}</dt>
+              <dd>
+                {longDate(lang, event.date)}
+                {time && `, ${time}`}
+              </dd>
+            </div>
+            <div>
+              <dt>{t.events.where}</dt>
+              <dd>{site.address[lang]}</dd>
+            </div>
+            {
+              event.seats > 0 && (
+                <div>
+                  <dt>{t.events.seats_left}</dt>
+                  <dd
+                    data-seats-slug={canSignUp ? event.slug : undefined}
+                    data-seats-total={event.seats}
+                    data-seats-label={t.events.seats_left}
+                    data-seats-of={t.events.of}
+                  >
+                    {event.seats} {t.events.seats}
+                  </dd>
+                </div>
+              )
+            }
+          </dl>
+          {!upcoming && <p class="field-hint" style="margin-top:16px">{t.events.finished}</p>}
+        </div>
+
+        {
+          canSignUp && (
+            <div class="panel">
+              <h2>{t.signup.title}</h2>
+              <form
+                class="form"
+                data-table="event_signups"
+                data-msg-ok={t.signup.ok}
+                data-msg-duplicate={t.signup.duplicate}
+                data-msg-error={t.form.error}
+                data-msg-sending={t.form.sending}
+                data-msg-unconfigured={t.form.not_configured}
+              >
+                <input type="hidden" name="event_slug" value={event.slug} />
+                <input type="hidden" name="lang" value={lang} />
+                <div class="hp" aria-hidden="true">
+                  <label>
+                    Website <input type="text" name="website" tabindex="-1" autocomplete="off" />
+                  </label>
+                </div>
+                <div class="field">
+                  <label for="su-name">{t.join.name}</label>
+                  <input
+                    class="field-input"
+                    id="su-name"
+                    name="name"
+                    required
+                    maxlength="80"
+                    autocomplete="given-name"
+                    placeholder={t.join.name_ph}
+                  />
+                </div>
+                <div class="field">
+                  <label for="su-contact">{t.join.contact}</label>
+                  <input
+                    class="field-input"
+                    id="su-contact"
+                    name="contact"
+                    required
+                    minlength="2"
+                    maxlength="120"
+                    placeholder={t.join.contact_ph}
+                  />
+                </div>
+                <div class="field">
+                  <label for="su-comment">{t.signup.comment}</label>
+                  <input class="field-input" id="su-comment" name="comment" maxlength="300" placeholder={t.signup.comment_ph} />
+                </div>
+                <div class="form-foot">
+                  <button class="btn btn-primary" type="submit">
+                    {t.signup.submit}
+                  </button>
+                </div>
+                <p class="form-status" data-status role="status" />
+                <p class="field-hint">{t.signup.note}</p>
+              </form>
+            </div>
+          )
+        }
+      </aside>
+    </div>
+  </section>
+</Base>

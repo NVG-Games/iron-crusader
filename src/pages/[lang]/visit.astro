@@ -1,0 +1,43 @@
+---
+import Base from '@/layouts/Base.astro';
+import Visit from '@/components/Visit.astro';
+import Steps from '@/components/Steps.astro';
+import { locales, useT, type Lang } from '@/i18n/ui';
+import { site } from '@/lib/content';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+---
+
+<Base lang={lang} path="visit/" title={t.visit.title} description={site.address[lang]}>
+  <header class="page-head">
+    <div class="wrap">
+      <span class="kicker">{t.info.address}</span>
+      <h1>{t.visit.title}</h1>
+      <p class="section-lead">{t.visit.lead}</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap">
+      <Visit lang={lang} heading={false} />
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">{t.nav.join}</span>
+          <h2>{t.steps.title}</h2>
+          <p class="section-lead">{t.steps.lead}</p>
+        </div>
+      </div>
+      <Steps lang={lang} />
+    </div>
+  </section>
+</Base>

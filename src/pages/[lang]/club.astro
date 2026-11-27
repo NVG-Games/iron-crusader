@@ -1,0 +1,64 @@
+---
+import Base from '@/layouts/Base.astro';
+import Activities from '@/components/Activities.astro';
+import Steps from '@/components/Steps.astro';
+import { locales, useT, type Lang } from '@/i18n/ui';
+import { club } from '@/lib/content';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+---
+
+<Base lang={lang} path="club/" title={t.club.title} description={t.club.lead}>
+  <header class="page-head">
+    <div class="wrap">
+      <span class="kicker">{t.nav.club}</span>
+      <h1>{t.activities.title}</h1>
+      <p class="section-lead">{t.club.lead}</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap">
+      <Activities lang={lang} wide />
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">{t.nav.join}</span>
+          <h2>{t.steps.title}</h2>
+          <p class="section-lead">{t.steps.lead}</p>
+        </div>
+      </div>
+      <Steps lang={lang} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="kicker">FAQ</span>
+          <h2>{t.club.faq}</h2>
+        </div>
+      </div>
+      <div class="faq">
+        {
+          club.faq.map((item) => (
+            <details>
+              <summary>{item[lang].q}</summary>
+              <p>{item[lang].a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>

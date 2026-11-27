@@ -1,0 +1,49 @@
+---
+import Logo from './Logo.astro';
+import { useT, type Lang } from '@/i18n/ui';
+import { localePath } from '@/lib/paths';
+import { site } from '@/lib/content';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href={localePath(lang)}>
+          <Logo class="brand-mark" />
+          <span class="brand-name">{site.name}</span>
+        </a>
+        <p class="footer-about">{t.footer.about}</p>
+      </div>
+      <div>
+        <h2>{t.footer.nav}</h2>
+        <ul class="footer-links">
+          <li><a href={localePath(lang, 'events/')}>{t.nav.events}</a></li>
+          <li><a href={localePath(lang, 'club/')}>{t.nav.club}</a></li>
+          <li><a href={localePath(lang, 'gallery/')}>{t.nav.gallery}</a></li>
+          <li><a href={localePath(lang, 'visit/')}>{t.nav.visit}</a></li>
+          <li><a href={localePath(lang, 'join/')}>{t.nav.join}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>{t.footer.contacts}</h2>
+        <ul class="footer-contacts">
+          <li>{site.address[lang]}</li>
+          <li>{t.info.daily}, {site.hours.open}–{site.hours.close}</li>
+          <li><a class="link-arrow" href={site.booking_url} target="_blank" rel="noopener">{t.book}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>{t.footer.disclaimer}</p>
+      <p>© {year} {site.name}</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,39 @@
+{
+  "name": "Iron Crusader",
+  "preview_notice": true,
+  "logo": "",
+  "booking_url": "https://lonagi.github.io/iron-crusader-booking/",
+  "hours": {
+    "open": "10:00",
+    "close": "22:00"
+  },
+  "map_query": "Strada Alexandru cel Bun 111, Chișinău, Moldova",
+  "hero": {
+    "image": "",
+    "ru": {
+      "kicker": "Некоммерческий хобби-клуб · Кишинёв",
+      "title": "Iron Crusader",
+      "subtitle": "Варгеймы, покрас миниатюр и ролевые игры. Столы, террейн и люди, с которыми есть о чём поговорить."
+    },
+    "ro": {
+      "kicker": "Club de hobby non-profit · Chișinău",
+      "title": "Iron Crusader",
+      "subtitle": "Wargame-uri, pictat miniaturi și jocuri de rol. Mese, teren de joc și oameni cu care ai despre ce vorbi."
+    },
+    "uk": {
+      "kicker": "Некомерційний хобі-клуб · Кишинів",
+      "title": "Iron Crusader",
+      "subtitle": "Варгейми, фарбування мініатюр і рольові ігри. Столи, терейн і люди, з якими є про що поговорити."
+    }
+  },
+  "address": {
+    "ru": "Кишинёв, ул. Александру чел Бун, 111",
+    "ro": "Chișinău, str. Alexandru cel Bun 111",
+    "uk": "Кишинів, вул. Александру чел Бун, 111"
+  },
+  "directions": {
+    "ru": "Напишите в заявке, когда собираетесь прийти в первый раз: встретим у входа и покажем клуб.",
+    "ro": "Scrie în cerere când vrei să vii prima dată: te întâmpinăm la intrare și îți arătăm clubul.",
+    "uk": "Напишіть у заявці, коли плануєте прийти вперше: зустрінемо біля входу й покажемо клуб."
+  }
+}
