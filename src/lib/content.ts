@@ -33,9 +33,36 @@ function slugFromPath(path: string): string {
   return path.split('/').pop()!.replace(/\.json$/, '');
 }
 
+const langs: Lang[] = ['ru', 'ro', 'uk'];
+
+/**
+ * The admin panel drops empty fields when it saves, so every optional field
+ * gets a default here, and a language left blank falls back to another one
+ * instead of breaking the build.
+ */
+function normalizeEvent(path: string, raw: Partial<ClubEvent>): ClubEvent {
+  const filled = langs.map((lang) => raw[lang]).find((copy) => copy?.title);
+  const text = Object.fromEntries(
+    langs.map((lang) => {
+      const copy = raw[lang]?.title ? raw[lang]! : filled;
+      return [lang, { title: copy?.title ?? '', summary: copy?.summary ?? '', text: copy?.text ?? '' }];
+    }),
+  ) as PerLang<{ title: string; summary: string; text: string }>;
+  return {
+    slug: raw.slug || slugFromPath(path),
+    type: raw.type ?? 'other',
+    date: raw.date ?? '',
+    featured: Boolean(raw.featured),
+    signup: Boolean(raw.signup),
+    seats: Number(raw.seats) || 0,
+    image: raw.image ?? '',
+    ...text,
+  };
+}
+
 export const events: ClubEvent[] = Object.entries(eventFiles)
-  .map(([path, mod]) => ({ ...mod.default, slug: mod.default.slug || slugFromPath(path) }))
-  .filter((e) => e.date)
+  .map(([path, mod]) => normalizeEvent(path, mod.default))
+  .filter((e) => e.date && e.ru.title)
   .sort((a, b) => a.date.localeCompare(b.date));
 
 export const upcomingEvents = () => events.filter((e) => isUpcoming(e.date));
